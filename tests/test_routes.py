@@ -11,6 +11,7 @@ from unittest import TestCase
 from tests.factories import AccountFactory
 from service.common import status  # HTTP Status Codes
 from service.models import db, Account, init_db
+from service import talisman
 from service.routes import app
 
 DATABASE_URI = os.getenv(
@@ -28,6 +29,7 @@ class TestAccountService(TestCase):
 
     @classmethod
     def setUpClass(cls):
+        talisman.force_https = False
         """Run once before all tests"""
         app.config["TESTING"] = True
         app.config["DEBUG"] = False
